@@ -14,7 +14,12 @@ document.addEventListener("DOMContentLoaded", () => {
       activitiesList.innerHTML = "";
 
       // Populate activities list
-      Object.entries(activities).forEach(([name, details]) => {
+        // Clear previous options except the first (default)
+        while (activitySelect.options.length > 1) {
+          activitySelect.remove(1);
+        }
+      
+        Object.entries(activities).forEach(([name, details]) => {
         const activityCard = document.createElement("div");
         activityCard.className = "activity-card";
 
